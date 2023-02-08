@@ -50,7 +50,7 @@ https 接続にしたら、Cookie にセットできるようになった。
 - 適切な値を使うようにした。(udemy など)
 - localhost をハードコーティングしてる箇所を環境変数を使うようにした。
 
-### frontend もbuild して、nginx を使う (deploy/front-build ブランチ) 
+### frontend もbuild して、nginx を使うようにした (deploy/front-build ブランチ) 
 
 参考サイト  
 [Vue\.js アプリケーションを Docker 化する — Vue\.js](https://jp.vuejs.org/v2/cookbook/dockerize-vuejs-app.html)  
