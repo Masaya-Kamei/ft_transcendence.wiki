@@ -1,32 +1,68 @@
-## AWS のsetup
+## AWS のsetup (AWSコンソールでの操作)
 
+参考サイト  
 [AWS の開発環境を設定する方法 \| はじめに](https://aws.amazon.com/jp/getting-started/guides/setup-environment/)  
 
-## ECSへのデプロイ
+## ECSへのデプロイ (ターミナルでの操作)
 
-基本的には、`docker compose up`をやると、勝手にデプロイしてくれる！
+基本的には、`docker compose up`するだけで、全部勝手にやってくれる！  
+今回は、独自のdocker imageを使うため、ecr を使用する。
 
-- 全体の流れ  
-  [docker\-compose\.ymlを全自動でAWS ECSにデプロイ](https://zenn.dev/thr3a/articles/b71b16c88387d2)  
-  [Docker composeとAWS\(ECR/ECS\)デプロイ](https://zenn.dev/soreiyu/articles/29fe1cacc071bd)  
-  [docker\-compose\.ymlを使ったAWS ECS\+Fargate構築・デプロイ \- Qiita](https://qiita.com/morita-toyscreation/items/e30cd35133f0b3f81452)  
- - 公式サイト  
-  [Deploy applications on Amazon ECS using Docker Compose \| Containers](https://aws.amazon.com/jp/blogs/containers/deploy-applications-on-amazon-ecs-using-docker-compose/)  
-  [ECS での Docker コンテナーのデプロイ \| Docker ドキュメント](https://matsuand.github.io/docs.docker.jp.onthefly/cloud/ecs-integration/)  
-  [Using Amazon ECR with the AWS CLI \- Amazon ECR](https://docs.aws.amazon.com/AmazonECR/latest/userguide/getting-started-cli.html)
+参考サイト  
+[docker\-compose\.ymlを全自動でAWS ECSにデプロイ](https://zenn.dev/thr3a/articles/b71b16c88387d2)  
+[Docker composeとAWS\(ECR/ECS\)デプロイ](https://zenn.dev/soreiyu/articles/29fe1cacc071bd)  
+[docker\-compose\.ymlを使ったAWS ECS\+Fargate構築・デプロイ \- Qiita](https://qiita.com/morita-toyscreation/items/e30cd35133f0b3f81452)  
 
-## その他　やったこと
+公式サイト  
+[Deploy applications on Amazon ECS using Docker Compose \| Containers](https://aws.amazon.com/jp/blogs/containers/deploy-applications-on-amazon-ecs-using-docker-compose/)  
+[ECS での Docker コンテナーのデプロイ \| Docker ドキュメント](https://matsuand.github.io/docs.docker.jp.onthefly/cloud/ecs-integration/)  
+[Using Amazon ECR with the AWS CLI \- Amazon ECR](https://docs.aws.amazon.com/AmazonECR/latest/userguide/getting-started-cli.html)
 
-- 環境変数 整理 (deploy/front-build ブランチ)
-   - 適切な値を使うようにした。(udemy など)
-   - localhost をハードコーティングしてる箇所を環境変数を使うようにした。
-- frontend もbuild して、nginx を使うようにした。(deploy/front-build ブランチ)  
-  [Vue\.js アプリケーションを Docker 化する — Vue\.js](https://jp.vuejs.org/v2/cookbook/dockerize-vuejs-app.html)  
-  [静的サイトのデプロイ \| Vite](https://ja.vitejs.dev/guide/static-deploy.html)  
-  [Node\.js Web アプリケーションを Docker 化する \| Node\.js](https://nodejs.org/ja/docs/guides/nodejs-docker-webapp/)  
-- 本番環境で、:3000 がurl に現れないようにした。(deploy/proxy-back ブランチ)
-  - localhost/api にアクセスした際、nginx がhttp://backend:3000 に飛ばす。  
-    [Vite\+FastAPI\+NGINX\+Dockerの環境構築 \- Qiita](https://qiita.com/gaitou2048/items/4c187ff3ed60de1cb366)  
-    [nginxのproxy\_passでハマった \- Qiita](https://qiita.com/master-of-sugar/items/6dc7c03a1f600c1ec24a)  
-  - websocket の場合、uri が/socket.io/ になるっぽい。  
-    [Behind a reverse proxy \| Socket\.IO](https://socket.io/docs/v3/reverse-proxy/)
+## カスタムドメインを使用する。(AWSコンソールでの操作)
+
+このままだと、勝手に決められたドメインなので、ドメインを取得して、ロードバランサーのドメインと紐づける。
+
+参考サイト  
+[【初心者向け】AWSでドメイン名を取得する方法！Route53使用 \- ひよわさんでもエンジニア](https://hiyowa-na-engineer.com/aws-get-domain/)  
+[ AWS画像付き解説】HTTPリクエストをHTTPSにリダイレクトする方法 続きを見る](https://hiyowa-na-engineer.com/aws-wordpress-how-to-alb/#Route53)
+[Route53\+ACM\+ALB\+EC2でHTTPS接続するまで \- Qiita](https://qiita.com/m-kazu/items/aa44789f9183f5a61104)
+
+公式サイト  
+[新しいドメインの登録 \- Amazon Route 53](https://docs.aws.amazon.com/ja_jp/Route53/latest/DeveloperGuide/domain-register.html)  
+
+## SSL証明書を取得して、https 接続にする。(AWSコンソールでの操作)
+
+おそらく、Cookie オプションの`secure: true` により、ログインしても、Cookie にセットされてなかった。  
+https 接続するため、SSL証明書を取得して、取得したドメインに紐づける。  
+https 接続にしたら、Cookie にセットできるようになった。
+
+参考サイト  
+[ACMでSSL証明書を発行してみた](https://zenn.dev/mn87/articles/90609fffd8c634)
+
+公式サイト  
+[パブリック証明書をリクエストする \- AWS Certificate Manager](https://docs.aws.amazon.com/ja_jp/acm/latest/userguide/gs-acm-request-public.html)
+
+
+## その他 やったこと (このリポジトリのコード)
+
+### 環境変数 整理 (deploy/front-build ブランチ)
+
+- 適切な値を使うようにした。(udemy など)
+- localhost をハードコーティングしてる箇所を環境変数を使うようにした。
+
+### frontend もbuild して、nginx を使う (deploy/front-build ブランチ) 
+
+参考サイト  
+[Vue\.js アプリケーションを Docker 化する — Vue\.js](https://jp.vuejs.org/v2/cookbook/dockerize-vuejs-app.html)  
+[静的サイトのデプロイ \| Vite](https://ja.vitejs.dev/guide/static-deploy.html)  
+[Node\.js Web アプリケーションを Docker 化する \| Node\.js](https://nodejs.org/ja/docs/guides/nodejs-docker-webapp/)  
+
+### :3000をurl に現れないようにした (deploy/proxy-back ブランチ)
+
+localhost/api にアクセスした際、nginx がhttp://backend:3000 に飛ばすようにした。  
+websocket の場合、uri が/socket.io/ になるっぽい。  
+
+参考サイト  
+[Vite\+FastAPI\+NGINX\+Dockerの環境構築 \- Qiita](https://qiita.com/gaitou2048/items/4c187ff3ed60de1cb366)  
+[nginxのproxy\_passでハマった \- Qiita](https://qiita.com/master-of-sugar/items/6dc7c03a1f600c1ec24a)  
+[Behind a reverse proxy \| Socket\.IO](https://socket.io/docs/v3/reverse-proxy/)
