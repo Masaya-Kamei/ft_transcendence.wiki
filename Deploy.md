@@ -43,7 +43,7 @@ https 接続にしたら、Cookie にセットできるようになった。
 [パブリック証明書をリクエストする \- AWS Certificate Manager](https://docs.aws.amazon.com/ja_jp/acm/latest/userguide/gs-acm-request-public.html)
 
 
-## その他 やったこと (このリポジトリのコード)
+## その他 やったこと (このgitリポジトリでの操作)
 
 ### 環境変数 整理 (deploy/front-build ブランチ)
 
