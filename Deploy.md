@@ -57,7 +57,7 @@ https 接続にしたら、Cookie にセットできるようになった。
 [静的サイトのデプロイ \| Vite](https://ja.vitejs.dev/guide/static-deploy.html)  
 [Node\.js Web アプリケーションを Docker 化する \| Node\.js](https://nodejs.org/ja/docs/guides/nodejs-docker-webapp/)  
 
-### :3000をurl に現れないようにした (deploy/proxy-back ブランチ)
+### :3000がurl に現れないようにした (deploy/proxy-back ブランチ)
 
 localhost/api にアクセスした際、nginx がhttp://backend:3000 に飛ばすようにした。  
 websocket の場合、uri が/socket.io/ になるっぽい。  
