@@ -44,13 +44,13 @@ https 接続するため、SSL証明書を取得して、取得したカスタ�
 ## https 接続にする。(このgitリポジトリでの操作)
 
 docker-compose.yml に、https 接続用の設定を追加。  
-また、公式記載のコードだけでは、アクセスできなかったため、以下のissue を参考に、コードを追加。　　
-route53 で、カスタムドメインとロードバランサーのドメインを紐づけるレコードを追加。  
+また、公式記載のコードだけでは、アクセスできなかったため、以下のissue を参考に、コードを追加。  
+route53 で、カスタムドメインとロードバランサーのドメインを紐づけるレコードを追加。(AWSコンソールでの操作)  
 https 接続できて、Cookie にセットできた！  
 
 参考サイト
 [ECS での Docker コンテナーのデプロイ \| Docker ドキュメント](https://matsuand.github.io/docs.docker.jp.onthefly/cloud/ecs-integration/#setting-ssl-termination-by-load-balancer)  
-[Docker\-ECS ロード バランサー、HTTPS およびルーティング · 問題 \#1472 · docker/compose\-cli](https://github.com/docker/compose-cli/issues/1472)
+[Docker\-ECS load balancer, HTTPS and routing · Issue \#1472 · docker/compose\-cli](https://github.com/docker/compose-cli/issues/1472)
 
 ## その他 やったこと (このgitリポジトリでの操作)
 
