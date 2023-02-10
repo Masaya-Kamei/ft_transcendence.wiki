@@ -49,9 +49,20 @@ docker-compose.yml に、https 接続用の設定を追加。
 route53 で、カスタムドメインとロードバランサーのドメインを紐づけるレコードを追加。(AWSコンソールでの操作)  
 https 接続できて、Cookie にセットできた！  
 
-参考サイト
+参考サイト  
 [ECS での Docker コンテナーのデプロイ \| Docker ドキュメント](https://matsuand.github.io/docs.docker.jp.onthefly/cloud/ecs-integration/#setting-ssl-termination-by-load-balancer)  
 [Docker\-ECS load balancer, HTTPS and routing · Issue \#1472 · docker/compose\-cli](https://github.com/docker/compose-cli/issues/1472)
+
+### 自動デプロイ
+
+github actionsの、Deploy ECS 用のテンプレートを使う。 
+このテンプレートでは、タスク定義ファイルを自分で用意する必要があるが、  
+amazon-ecs-deploy-task-definition のREADME を参考に、ダウンロードして使う。
+
+参考サイト  
+[Amazon Elastic Container Serviceへのデプロイ \- GitHub Docs](https://docs.github.com/ja/actions/deployment/deploying-to-your-cloud-provider/deploying-to-amazon-elastic-container-service)  
+[aws\-actions/amazon\-ecs\-deploy\-task\-definition: Registers an Amazon ECS task definition and deploys it to an ECS service\.](https://github.com/aws-actions/amazon-ecs-deploy-task-definition)  
+[リポジトリにタスク定義ファイルを含めずにGitHub ActionsでECSにデプロイする方法｜スクショはつらいよ](https://chariosan.com/2021/07/19/githubactions_ecs_deploy_taskdef/)
 
 ## その他 やったこと (このgitリポジトリでの操作)
 
