@@ -53,7 +53,7 @@ https 接続できて、Cookie にセットできた！
 [ECS での Docker コンテナーのデプロイ \| Docker ドキュメント](https://matsuand.github.io/docs.docker.jp.onthefly/cloud/ecs-integration/#setting-ssl-termination-by-load-balancer)  
 [Docker\-ECS load balancer, HTTPS and routing · Issue \#1472 · docker/compose\-cli](https://github.com/docker/compose-cli/issues/1472)
 
-## 自動デプロイ
+## 自動デプロイ (このgitリポジトリでの操作)
 
 github actionsの、Deploy ECS 用のテンプレートを使う。  
 このままでは、タスク定義ファイルを自分で用意する必要があるが、  
