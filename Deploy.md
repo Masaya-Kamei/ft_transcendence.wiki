@@ -66,19 +66,19 @@ amazon-ecs-deploy-task-definition のREADME を参考に、ダウンロードし
 
 ## その他 やったこと (このgitリポジトリでの操作)
 
-### 環境変数 整理 (deploy/front-build ブランチ)
+### 環境変数 整理
 
 適切な値を使うようにした。(udemy など)  
 localhost をハードコーティングしてる箇所を環境変数を使うようにした。
 
-### frontend もbuild して、nginx を使うようにした (deploy/front-build ブランチ) 
+### frontend もbuild して、nginx を使うようにした
 
 参考サイト  
 [Vue\.js アプリケーションを Docker 化する — Vue\.js](https://jp.vuejs.org/v2/cookbook/dockerize-vuejs-app.html)  
 [静的サイトのデプロイ \| Vite](https://ja.vitejs.dev/guide/static-deploy.html)  
 [Node\.js Web アプリケーションを Docker 化する \| Node\.js](https://nodejs.org/ja/docs/guides/nodejs-docker-webapp/)  
 
-### :3000がurl に現れないようにした (deploy/proxy-back ブランチ)
+### :3000がurl に現れないようにした
 
 localhost/api にアクセスした際、nginx でhttp://backend:3000 に飛ばすようにした。  
 websocket の場合、uri が/socket.io/ になるっぽい。  
