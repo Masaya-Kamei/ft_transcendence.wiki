@@ -79,11 +79,13 @@ websocket の場合、uri が/socket.io/ になるっぽい。
 
 ### wait-for~.sh を使わずに、Docker のhealthcheck で依存サービスの起動を待つようにした。
 
+参考サイト  
 [docker\-compose\-healthcheck/README\_JP\.md at master · peter\-evans/docker\-compose\-healthcheck](https://github.com/peter-evans/docker-compose-healthcheck/blob/master/README_JP.md)
-[health check \- Safe ways to specify postgres parameters for healthchecks in docker compose \- Stack Overflow](https://stackoverflow.com/questions/65115627/safe-ways-to-specify-postgres-parameters-for-healthchecks-in-docker-compose)
+[health check \- Safe ways to specify postgres parameters for healthchecks in docker compose \- Stack Overflow](https://stackoverflow.com/questions/65115627/safe-ways-to-specify-postgres-parameters-for-healthchecks-in-docker-compose)  
 [postgresql \- postgres with docker compose gives FATAL: role "root" does not exist error \- Stack Overflow](https://stackoverflow.com/questions/60193781/postgres-with-docker-compose-gives-fatal-role-root-does-not-exist-error)
 
 ### compose, environment ではなく、secrets を使うようにした。
 
-[Docker Composeの環境変数ではなくsecretsで秘密情報を扱う \- Qiita](https://qiita.com/myabu/items/89797cddfa7225ff2b5d)
+参考サイト  
+[Docker Composeの環境変数ではなくsecretsで秘密情報を扱う \- Qiita](https://qiita.com/myabu/items/89797cddfa7225ff2b5d)  
 [postgres \- Official Image \| Docker Hub](https://hub.docker.com/_/postgres)
