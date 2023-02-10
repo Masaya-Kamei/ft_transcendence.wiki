@@ -55,8 +55,8 @@ https 接続できて、Cookie にセットできた！
 
 ### 自動デプロイ
 
-github actionsの、Deploy ECS 用のテンプレートを使う。 
-このテンプレートでは、タスク定義ファイルを自分で用意する必要があるが、  
+github actionsの、Deploy ECS 用のテンプレートを使う。  
+このままでは、タスク定義ファイルを自分で用意する必要があるが、  
 amazon-ecs-deploy-task-definition のREADME を参考に、ダウンロードして使う。
 
 参考サイト  
