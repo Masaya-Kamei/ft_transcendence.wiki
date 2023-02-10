@@ -18,9 +18,9 @@
 [ECS での Docker コンテナーのデプロイ \| Docker ドキュメント](https://matsuand.github.io/docs.docker.jp.onthefly/cloud/ecs-integration/)  
 [Using Amazon ECR with the AWS CLI \- Amazon ECR](https://docs.aws.amazon.com/AmazonECR/latest/userguide/getting-started-cli.html)
 
-## カスタムドメインを使用する。(AWSコンソールでの操作)
+## カスタムドメインを取得。(AWSコンソールでの操作)
 
-このままだと、勝手に決められたドメインなので、ドメインを取得して、ロードバランサーのドメインと紐づける。
+このままだと、勝手に決められたドメインなので、ドメインを取得。
 
 参考サイト  
 [【初心者向け】AWSでドメイン名を取得する方法！Route53使用 \- ひよわさんでもエンジニア](https://hiyowa-na-engineer.com/aws-get-domain/)  
@@ -30,11 +30,10 @@
 公式サイト  
 [新しいドメインの登録 \- Amazon Route 53](https://docs.aws.amazon.com/ja_jp/Route53/latest/DeveloperGuide/domain-register.html)  
 
-## SSL証明書を取得して、https 接続にする。(AWSコンソールでの操作)
+## SSL証明書を取得。(AWSコンソールでの操作)
 
 おそらく、Cookie オプションの`secure: true` により、ログインしても、Cookie にセットされてなかった。  
-https 接続するため、SSL証明書を取得して、取得したドメインに紐づける。  
-https 接続にしたら、Cookie にセットできるようになった。
+https 接続するため、SSL証明書を取得して、取得したカスタムドメインに紐づける。  
 
 参考サイト  
 [ACMでSSL証明書を発行してみた](https://zenn.dev/mn87/articles/90609fffd8c634)
@@ -42,6 +41,16 @@ https 接続にしたら、Cookie にセットできるようになった。
 公式サイト  
 [パブリック証明書をリクエストする \- AWS Certificate Manager](https://docs.aws.amazon.com/ja_jp/acm/latest/userguide/gs-acm-request-public.html)
 
+## https 接続にする。(このgitリポジトリでの操作)
+
+docker-compose.yml に、https 接続用の設定を追加。  
+また、公式記載のコードだけでは、アクセスできなかったため、以下のissue を参考に、コードを追加。　　
+route53 で、カスタムドメインとロードバランサーのドメインを紐づけるレコードを追加。  
+https 接続できて、Cookie にセットできた！  
+
+参考サイト
+[ECS での Docker コンテナーのデプロイ \| Docker ドキュメント](https://matsuand.github.io/docs.docker.jp.onthefly/cloud/ecs-integration/#setting-ssl-termination-by-load-balancer)  
+[Docker\-ECS ロード バランサー、HTTPS およびルーティング · 問題 \#1472 · docker/compose\-cli](https://github.com/docker/compose-cli/issues/1472)
 
 ## その他 やったこと (このgitリポジトリでの操作)
 
