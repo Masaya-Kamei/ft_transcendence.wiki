@@ -57,8 +57,8 @@ https 接続できて、Cookie にセットできた！
 
 ### 環境変数 整理 (deploy/front-build ブランチ)
 
-- 適切な値を使うようにした。(udemy など)
-- localhost をハードコーティングしてる箇所を環境変数を使うようにした。
+適切な値を使うようにした。(udemy など)  
+localhost をハードコーティングしてる箇所を環境変数を使うようにした。
 
 ### frontend もbuild して、nginx を使うようにした (deploy/front-build ブランチ) 
 
