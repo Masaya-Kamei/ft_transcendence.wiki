@@ -66,6 +66,19 @@ amazon-ecs-deploy-task-definition のREADME を参考に、ダウンロードし
 [aws\-actions/amazon\-ecs\-deploy\-task\-definition: Registers an Amazon ECS task definition and deploys it to an ECS service\.](https://github.com/aws-actions/amazon-ecs-deploy-task-definition)  
 [リポジトリにタスク定義ファイルを含めずにGitHub ActionsでECSにデプロイする方法｜スクショはつらいよ](https://chariosan.com/2021/07/19/githubactions_ecs_deploy_taskdef/)
 
+## CLIで手動デプロイ
+
+1. docker image を更新して、タグ付きでECR にpush。
+2. `aws ecs describe-task-definition --task-definition タスク名 --query taskDefinition > task-definition.json`で、既存のタスク定義ファイルを取得。
+3. task-definition.jsonから、不必要なkey を消して、コンテナのimage を、push したdocker image にする。
+4. `aws ecs register-task-definition --cli-input-json file://task-definition.json`でタスク登録。
+5. `aws ecs update-service --cluster クラスター名 --service サービス名 --task-definition 4で出力されたタスク名`でサービス更新。
+
+参考サイト  
+[aws ecs register\-task\-definition \-\-cli\-input\-json file:///tmp/taskdef\.json](https://dev.classmethod.jp/articles/ecs-fargate-service-update-sh/)  
+[aws\-cliでECSのTaskDefinitionとServiceを更新する \- チラシ裏日記上等！！新館](https://www.chirashiura.com/entry/2019/03/10/221522)  
+[describe\-task\-definitionで取得したJSONはそのままではregister\-task\-definitionで登録できないお話 \| DevelopersIO](https://dev.classmethod.jp/articles/describe-task-definition-to-register-task-definition/)
+
 ## その他 やったこと (このgitリポジトリでの操作)
 
 ### 環境変数 整理
