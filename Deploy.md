@@ -80,7 +80,7 @@ localhost をハードコーティングしてる箇所を環境変数を使う�
 
 ### :3000がurl に現れないようにした (deploy/proxy-back ブランチ)
 
-localhost/api にアクセスした際、nginx がhttp://backend:3000 に飛ばすようにした。  
+localhost/api にアクセスした際、nginx でhttp://backend:3000 に飛ばすようにした。  
 websocket の場合、uri が/socket.io/ になるっぽい。  
 
 参考サイト  
