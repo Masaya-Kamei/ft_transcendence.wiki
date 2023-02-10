@@ -55,6 +55,7 @@ https 接続できて、Cookie にセットできた！
 
 ## 自動デプロイ (このgitリポジトリでの操作)
 
+[rolling-update](https://matsuand.github.io/docs.docker.jp.onthefly/cloud/ecs-integration/#rolling-update)を参考に、`docker compose up`しても、アップデートできなかった。  
 github actionsの、Deploy ECS 用のテンプレートを使う。  
 このままでは、タスク定義ファイルを自分で用意する必要があるが、  
 amazon-ecs-deploy-task-definition のREADME を参考に、ダウンロードして使う。
