@@ -76,3 +76,14 @@ websocket の場合、uri が/socket.io/ になるっぽい。
 [Vite\+FastAPI\+NGINX\+Dockerの環境構築 \- Qiita](https://qiita.com/gaitou2048/items/4c187ff3ed60de1cb366)  
 [nginxのproxy\_passでハマった \- Qiita](https://qiita.com/master-of-sugar/items/6dc7c03a1f600c1ec24a)  
 [Behind a reverse proxy \| Socket\.IO](https://socket.io/docs/v3/reverse-proxy/)
+
+### wait-for~.sh を使わずに、Docker のhealthcheck で依存サービスの起動を待つようにした。
+
+[docker\-compose\-healthcheck/README\_JP\.md at master · peter\-evans/docker\-compose\-healthcheck](https://github.com/peter-evans/docker-compose-healthcheck/blob/master/README_JP.md)
+[health check \- Safe ways to specify postgres parameters for healthchecks in docker compose \- Stack Overflow](https://stackoverflow.com/questions/65115627/safe-ways-to-specify-postgres-parameters-for-healthchecks-in-docker-compose)
+[postgresql \- postgres with docker compose gives FATAL: role "root" does not exist error \- Stack Overflow](https://stackoverflow.com/questions/60193781/postgres-with-docker-compose-gives-fatal-role-root-does-not-exist-error)
+
+### compose, environment ではなく、secrets を使うようにした。
+
+[Docker Composeの環境変数ではなくsecretsで秘密情報を扱う \- Qiita](https://qiita.com/myabu/items/89797cddfa7225ff2b5d)
+[postgres \- Official Image \| Docker Hub](https://hub.docker.com/_/postgres)
