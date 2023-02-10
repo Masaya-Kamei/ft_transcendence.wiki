@@ -36,7 +36,8 @@
 https 接続するため、SSL証明書を取得して、取得したカスタムドメインに紐づける。  
 
 参考サイト  
-[ACMでSSL証明書を発行してみた](https://zenn.dev/mn87/articles/90609fffd8c634)
+[ACMでSSL証明書を発行してみた](https://zenn.dev/mn87/articles/90609fffd8c634)  
+[CookieのSameSite属性とSecure属性について \- PREVENT Engineer Blog](https://blog.prevent.co.jp/entry/2022/05/20/094427)
 
 公式サイト  
 [パブリック証明書をリクエストする \- AWS Certificate Manager](https://docs.aws.amazon.com/ja_jp/acm/latest/userguide/gs-acm-request-public.html)
