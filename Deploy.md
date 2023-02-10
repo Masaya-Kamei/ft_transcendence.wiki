@@ -45,7 +45,7 @@ https 接続するため、SSL証明書を取得して、取得したカスタ�
 
 docker-compose.yml に、https 接続用の設定を追加。  
 また、公式記載のコードだけでは、アクセスできなかったため、以下のissue を参考に、コードを追加。  
-(`docker compose down`して) `docker compose up`で、ecs にデプロイ。
+(`docker compose down`して) `docker compose up`で、ecs にデプロイ。  
 route53 で、カスタムドメインとロードバランサーのドメインを紐づけるレコードを追加。(AWSコンソールでの操作)  
 https 接続できて、Cookie にセットできた！  
 
