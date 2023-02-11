@@ -56,6 +56,18 @@ https 接続できて、Cookie にセットできた！
 
 ## 自動デプロイ (このgitリポジトリでの操作)
 
+### docker compose up を使う
+
+docker compose up でアップデートできる。  
+docker image のtag を変える必要がある。
+
+参考サイト  
+[ECS での Docker コンテナーのデプロイ \| Docker ドキュメント](https://matsuand.github.io/docs.docker.jp.onthefly/cloud/ecs-integration/#rolling-update)  
+[compose\-cli/INSTALL\.md at main · docker/compose\-cli](https://github.com/docker/compose-cli/blob/main/INSTALL.md#ubuntu-linux-installation)  
+[amazon web services \- Passing environment variables to \`docker\-compose\` when using ecs context \- Stack Overflow](https://stackoverflow.com/questions/67813708/passing-environment-variables-to-docker-compose-when-using-ecs-context)
+
+### Deploy ECS 用のテンプレートを使う (プルリク#8)
+
 github actionsの、Deploy ECS 用のテンプレートを使う。  
 このままでは、タスク定義ファイルを自分で用意する必要があるが、  
 amazon-ecs-deploy-task-definition のREADME を参考に、ダウンロードして使う。
@@ -65,7 +77,7 @@ amazon-ecs-deploy-task-definition のREADME を参考に、ダウンロードし
 [aws\-actions/amazon\-ecs\-deploy\-task\-definition: Registers an Amazon ECS task definition and deploys it to an ECS service\.](https://github.com/aws-actions/amazon-ecs-deploy-task-definition)  
 [リポジトリにタスク定義ファイルを含めずにGitHub ActionsでECSにデプロイする方法｜スクショはつらいよ](https://chariosan.com/2021/07/19/githubactions_ecs_deploy_taskdef/)
 
-## CLIで手動デプロイ
+### ecs コマンドを使う
 
 1. docker image を更新して、タグ付きでECR にpush。
 2. `aws ecs describe-task-definition --task-definition タスク名 --query taskDefinition > task-definition.json`で、既存のタスク定義ファイルを取得。
