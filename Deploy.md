@@ -24,7 +24,7 @@
 
 参考サイト  
 [【初心者向け】AWSでドメイン名を取得する方法！Route53使用 \- ひよわさんでもエンジニア](https://hiyowa-na-engineer.com/aws-get-domain/)  
-[ AWS画像付き解説】HTTPリクエストをHTTPSにリダイレクトする方法 続きを見る](https://hiyowa-na-engineer.com/aws-wordpress-how-to-alb/#Route53)
+[ AWS画像付き解説】HTTPリクエストをHTTPSにリダイレクトする方法 続きを見る](https://hiyowa-na-engineer.com/aws-wordpress-how-to-alb/#Route53)  
 [Route53\+ACM\+ALB\+EC2でHTTPS接続するまで \- Qiita](https://qiita.com/m-kazu/items/aa44789f9183f5a61104)
 
 公式サイト  
