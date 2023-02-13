@@ -63,6 +63,7 @@ docker image のtag を変える必要がある。
 
 参考サイト  
 [ECS での Docker コンテナーのデプロイ \| Docker ドキュメント](https://matsuand.github.io/docs.docker.jp.onthefly/cloud/ecs-integration/#rolling-update)  
+[amazon web services \- Deploy with Docker Compose on AWS ECS with GitHub Actions \- Stack Overflow](https://stackoverflow.com/questions/70068821/deploy-with-docker-compose-on-aws-ecs-with-github-actions)  
 [compose\-cli/INSTALL\.md at main · docker/compose\-cli](https://github.com/docker/compose-cli/blob/main/INSTALL.md#ubuntu-linux-installation)  
 [amazon web services \- Passing environment variables to \`docker\-compose\` when using ecs context \- Stack Overflow](https://stackoverflow.com/questions/67813708/passing-environment-variables-to-docker-compose-when-using-ecs-context)
 
@@ -88,7 +89,7 @@ amazon-ecs-deploy-task-definition のREADME を参考に、ダウンロードし
 参考サイト  
 [aws ecs register\-task\-definition \-\-cli\-input\-json file:///tmp/taskdef\.json](https://dev.classmethod.jp/articles/ecs-fargate-service-update-sh/)  
 [aws\-cliでECSのTaskDefinitionとServiceを更新する \- チラシ裏日記上等！！新館](https://www.chirashiura.com/entry/2019/03/10/221522)  
-[describe\-task\-definitionで取得したJSONはそのままではregister\-task\-definitionで登録できないお話 \| DevelopersIO](https://dev.classmethod.jp/articles/describe-task-definition-to-register-task-definition/)
+[GitHub Actions を利用して ECS on Fargate にデプロイ \- Qiita](https://qiita.com/leomaro7/items/54aade9de49b3f0efb42)
 
 ## その他 やったこと (このgitリポジトリでの操作)
 
