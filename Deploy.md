@@ -91,6 +91,18 @@ amazon-ecs-deploy-task-definition のREADME を参考に、ダウンロードし
 [aws\-cliでECSのTaskDefinitionとServiceを更新する \- チラシ裏日記上等！！新館](https://www.chirashiura.com/entry/2019/03/10/221522)  
 [GitHub Actions を利用して ECS on Fargate にデプロイ \- Qiita](https://qiita.com/leomaro7/items/54aade9de49b3f0efb42)
 
+## デプロイ失敗
+
+### マイグレーションファイルの作り直し
+
+オンラインステータス削除した際、volume はそのままなのに、マイグレーションファイルを作り直してしまったことで、prisma P3009 エラー発生。  
+デプロイ後は、マイグレーションファイルは足していくべき。
+
+参考サイト  
+[Prisma Migrate in development and production](https://www.prisma.io/docs/concepts/components/prisma-migrate/migrate-development-production)  
+[Deploying database changes with Prisma Migrate](https://www.prisma.io/docs/guides/deployment/deploy-database-changes-with-prisma-migrate)
+[Prisma error message reference \(Reference\)](https://www.prisma.io/docs/reference/api-reference/error-reference#p3009)
+
 ## その他 やったこと (このgitリポジトリでの操作)
 
 ### 環境変数 整理
