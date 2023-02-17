@@ -91,14 +91,39 @@ amazon-ecs-deploy-task-definition のREADME を参考に、ダウンロードし
 [aws\-cliでECSのTaskDefinitionとServiceを更新する \- チラシ裏日記上等！！新館](https://www.chirashiura.com/entry/2019/03/10/221522)  
 [GitHub Actions を利用して ECS on Fargate にデプロイ \- Qiita](https://qiita.com/leomaro7/items/54aade9de49b3f0efb42)
 
-## デプロイ失敗
+## その他 やったこと (このgitリポジトリでの操作)
 
-### マイグレーションファイルの作り直し
+### 環境変数 整理
 
-オンラインステータス削除した際、volume はそのままなのに、マイグレーションファイルを作り直してしまったことで、prisma P3009 エラー発生。  
-デプロイ後は、マイグレーションファイルは足していくべき。
+適切な値を使うようにした。(udemy など)  
+localhost をハードコーティングしてる箇所を環境変数を使うようにした。
+
+### frontend もbuild して、nginx を使うようにした
 
 参考サイト  
-[Prisma Migrate in development and production](https://www.prisma.io/docs/concepts/components/prisma-migrate/migrate-development-production)  
-[Deploying database changes with Prisma Migrate](https://www.prisma.io/docs/guides/deployment/deploy-database-changes-with-prisma-migrate)
-[Prisma error message reference \(Reference\)](https://www.prisma.io/docs/reference/api-reference/error-reference#p3009)
+[Vue\.js アプリケーションを Docker 化する — Vue\.js](https://jp.vuejs.org/v2/cookbook/dockerize-vuejs-app.html)  
+[静的サイトのデプロイ \| Vite](https://ja.vitejs.dev/guide/static-deploy.html)  
+[Node\.js Web アプリケーションを Docker 化する \| Node\.js](https://nodejs.org/ja/docs/guides/nodejs-docker-webapp/)  
+
+### :3000がurl に現れないようにした
+
+localhost/api にアクセスした際、nginx でhttp://backend:3000 に飛ばすようにした。  
+websocket の場合、uri が/socket.io/ になるっぽい。  
+
+参考サイト  
+[Vite\+FastAPI\+NGINX\+Dockerの環境構築 \- Qiita](https://qiita.com/gaitou2048/items/4c187ff3ed60de1cb366)  
+[nginxのproxy\_passでハマった \- Qiita](https://qiita.com/master-of-sugar/items/6dc7c03a1f600c1ec24a)  
+[Behind a reverse proxy \| Socket\.IO](https://socket.io/docs/v3/reverse-proxy/)
+
+### wait-for~.sh を使わずに、Docker のhealthcheck で依存サービスの起動を待つようにした。
+
+参考サイト  
+[docker\-compose\-healthcheck/README\_JP\.md at master · peter\-evans/docker\-compose\-healthcheck](https://github.com/peter-evans/docker-compose-healthcheck/blob/master/README_JP.md)
+[health check \- Safe ways to specify postgres parameters for healthchecks in docker compose \- Stack Overflow](https://stackoverflow.com/questions/65115627/safe-ways-to-specify-postgres-parameters-for-healthchecks-in-docker-compose)  
+[postgresql \- postgres with docker compose gives FATAL: role "root" does not exist error \- Stack Overflow](https://stackoverflow.com/questions/60193781/postgres-with-docker-compose-gives-fatal-role-root-does-not-exist-error)
+
+### compose, environment ではなく、secrets を使うようにした。
+
+参考サイト  
+[Docker Composeの環境変数ではなくsecretsで秘密情報を扱う \- Qiita](https://qiita.com/myabu/items/89797cddfa7225ff2b5d)  
+[postgres \- Official Image \| Docker Hub](https://hub.docker.com/_/postgres)
